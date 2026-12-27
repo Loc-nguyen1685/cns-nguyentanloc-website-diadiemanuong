@@ -1,27 +1,26 @@
-# FoodSpot — Website Hỗ Trợ Tìm Kiếm Địa Điểm Ăn Uống (MySQL Version)
+# FoodSpot — Website Hỗ Trợ Tìm Kiếm Địa Điểm Ăn Uống 
 
 Đồ án Cơ sở ngành — Khoa Công nghệ thông tin, Trường Kỹ thuật và Công nghệ (ĐH Trà Vinh).
 - **Sinh viên thực hiện:** Nguyễn Tấn Lộc (Lớp: DA24TTA — MSSV: 110124107)
 - **Giảng viên hướng dẫn:** Võ Thành C
 
 ## 1. Cấu trúc thư mục
-- `server.py`: Máy chủ web Python tích hợp REST API kết nối trực tiếp **MySQL (`foodspot_db`)**.
-- `db_config.json`: Cấu hình kết nối MySQL (mặc định khớp XAMPP: `127.0.0.1:3306`, `user: root`, `password: ""`, `database: foodspot_db`).
-- `requirements.txt`: Danh sách thư viện (`pymysql`).
-- `database/schema_mysql.sql`: Lược đồ & dữ liệu mẫu cho MySQL / phpMyAdmin (gồm 7 bảng quan hệ: `categories`, `areas`, `places`, `menu_items`, `reviews`, `suggestions`, `favorites`).
-- `index.html`, `places.html`, `detail.html`, `favorites.html`, `about.html`, `contact.html`, `admin.html`, `css/`, `js/`, `images/`.
+- `server.py`: Máy chủ web Python 3 tích hợp REST API kết nối **SQLite 3** (`database/foodspot.db`), không cần cài thêm thư viện ngoài.
+- `database/schema_sqlite.sql`: Lược đồ CSDL quan hệ cho SQLite 3 (tự động khởi tạo và nạp dữ liệu mẫu khi chạy `server.py`).
+- `database/schema_mysql.sql`: Lược đồ & dữ liệu mẫu tương thích MySQL/MariaDB (có thể import vào phpMyAdmin / MySQL Workbench).
+- `index.html`, `places.html`, `detail.html`, `favorites.html`, `about.html`, `contact.html`, `admin.html`: Các trang giao diện.
+- `css/style.css`, `js/data.js`, `js/app.js`, `images/`: Tài nguyên giao diện và hình ảnh.
 
-## 2. Cách chạy trên Visual Studio Code (VS Code) với MySQL
-1. **Bật MySQL:** Mở **XAMPP Control Panel** → bấm **Start** ở dòng **MySQL** (hoặc bật MySQL Server trên máy; nếu MySQL có mật khẩu riêng thì sửa mục `"password"` trong file `db_config.json`).
-2. **Mở dự án trong VS Code:** File → Open Folder → chọn thư mục `foodspot-web`.
-3. **Cài thư viện kết nối MySQL (chỉ chạy 1 lần):** Mở Terminal trong VS Code (`Ctrl + ~`) và chạy:
-   ```bash
-   pip install pymysql
-   ```
-4. **Chạy website:**
-   ```bash
-   python server.py
-   ```
-   *(Máy chủ sẽ tự động tạo CSDL `foodspot_db`, tạo 7 bảng và nạp 12 quán mẫu nếu chưa có!)*
-5. Mở trình duyệt truy cập: `http://localhost:8000`
-   Có thể mở `http://localhost/phpmyadmin` trong XAMPP để kiểm tra trực tiếp dữ liệu lưu trong database `foodspot_db`.
+## 2. Cách chạy website có kết nối SQL
+```bash
+cd foodspot-web
+python3 server.py
+```
+Sau đó mở trình duyệt truy cập: `http://localhost:8000`
+
+Các API SQL đang hoạt động:
+- `GET /api/health` — Kiểm tra kết nối CSDL và thống kê số dòng từng bảng
+- `GET /api/places`, `POST /api/places`, `PUT /api/places/:id`, `DELETE /api/places/:id` — CRUD bảng `places` (liên kết khóa ngoại `categories`, `areas`, `menu_items`)
+- `GET /api/places/:id`, `POST /api/places/:id/reviews` — Xem chi tiết, gửi đánh giá vào bảng `reviews` và tự động cập nhật `RatingAvg`
+- `GET /api/favorites`, `POST /api/favorites/toggle`, `DELETE /api/favorites` — Lưu địa điểm yêu thích vào bảng `favorites`
+- `GET /api/suggestions`, `POST /api/suggestions` — Lưu đề xuất quán mới vào bảng `suggestions`
