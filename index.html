@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FoodSpot - Website hỗ trợ tìm kiếm địa điểm ăn uống ngon, đặc sản, ăn vặt và quán cà phê tại Vĩnh Long và Trà Vinh.">
+    <title>FoodSpot - Website hỗ trợ tìm kiếm địa điểm ăn uống</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">FS</span>
+                <span>
+                    FoodSpot
+                    <span class="brand-sub">Ẩm thực Vĩnh Long &amp; Trà Vinh</span>
+                </span>
+            </a>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Mở menu">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="active">Trang chủ</a></li>
+                <li><a href="places.html">Khám phá</a></li>
+                <li><a href="favorites.html">Yêu thích <span class="fav-badge" id="nav-fav-count">0</span></a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+                <li><a href="admin.html">Quản trị</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Khám phá địa điểm ăn uống ngon quanh bạn</h1>
+                <p>Tra cứu nhanh quán đặc sản, cơm bình dân, ăn vặt và quán cà phê theo khu vực, mức giá và đánh giá thực tế.</p>
+                <form class="hero-search" id="hero-search-form">
+                    <input type="text" id="hero-keyword" placeholder="Nhập tên quán, món ăn (VD: Bún nước lèo, Bánh xèo, Cơm tấm)...">
+                    <select id="hero-area" aria-label="Chọn khu vực">
+                        <option value="all">Tất cả khu vực</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Địa điểm ăn uống nổi bật</h2>
+                        <p>Lọc nhanh theo loại hình quán ăn hoặc xem toàn bộ danh sách để tìm kiếm chi tiết.</p>
+                    </div>
+                    <a href="places.html" class="btn btn-secondary">Xem tất cả &amp; Bộ lọc nâng cao →</a>
+                </div>
+
+                <div class="category-pills" id="home-category-pills">
+                    <button type="button" class="pill active" data-cat="all">Tất cả <span class="cat-count"></span></button>
+                    <button type="button" class="pill" data-cat="Đặc sản">Đặc sản <span class="cat-count"></span></button>
+                    <button type="button" class="pill" data-cat="Quán ăn">Quán ăn <span class="cat-count"></span></button>
+                    <button type="button" class="pill" data-cat="Ăn vặt">Ăn vặt <span class="cat-count"></span></button>
+                    <button type="button" class="pill" data-cat="Cà phê">Cà phê <span class="cat-count"></span></button>
+                </div>
+
+                <div class="places-grid" id="home-places-grid"></div>
+            </div>
+        </section>
+
+        <section class="features-strip">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <h3>Tìm kiếm không dấu tức thời</h3>
+                        <p>Hỗ trợ tìm theo tên quán, tên món ăn hoặc tên đường kể cả khi nhập tiếng Việt không dấu.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Minh bạch thực đơn &amp; giá cả</h3>
+                        <p>Cung cấp bảng giá tham khảo, khung giờ mở cửa và liên kết chỉ đường trực tiếp qua Google Maps.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Lưu quán yêu thích tiện lợi</h3>
+                        <p>Lưu danh sách quán ruột trên trình duyệt và gửi đánh giá sao trực tiếp cho từng địa điểm.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div><strong>FoodSpot © 2026</strong> — Đồ án Cơ sở ngành: Xây dựng website hỗ trợ tìm kiếm địa điểm ăn uống</div>
+            <div>SVTH: <strong>Nguyễn Tấn Lộc (DA24TTA)</strong> • GVHD: <strong>Võ Thành C</strong></div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

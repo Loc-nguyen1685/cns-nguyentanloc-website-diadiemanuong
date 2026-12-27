@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thông tin chi tiết địa điểm ăn uống, thực đơn, bản đồ và đánh giá người dùng.">
+    <title>Chi tiết địa điểm - FoodSpot</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="detail">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">FS</span>
+                <span>
+                    FoodSpot
+                    <span class="brand-sub">Ẩm thực Vĩnh Long &amp; Trà Vinh</span>
+                </span>
+            </a>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Mở menu">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="places.html" class="active">Khám phá</a></li>
+                <li><a href="favorites.html">Yêu thích <span class="fav-badge" id="nav-fav-count">0</span></a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+                <li><a href="admin.html">Quản trị</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="page-banner">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+                <h1>Chi tiết địa điểm ăn uống</h1>
+                <p>Xem thực đơn, giờ mở cửa, chỉ đường bản đồ và nhận xét thực tế.</p>
+            </div>
+            <a href="places.html" class="btn btn-secondary btn-sm">← Quay lại danh sách</a>
+        </div>
+    </div>
+
+    <main class="container detail-layout" id="detail-root"></main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div><strong>FoodSpot © 2026</strong> — Đồ án Cơ sở ngành: Xây dựng website hỗ trợ tìm kiếm địa điểm ăn uống</div>
+            <div>SVTH: <strong>Nguyễn Tấn Lộc (DA24TTA)</strong> • GVHD: <strong>Võ Thành C</strong></div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Giới thiệu về đồ án Website hỗ trợ tìm kiếm địa điểm ăn uống FoodSpot.">
+    <title>Giới thiệu - FoodSpot</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">FS</span>
+                <span>
+                    FoodSpot
+                    <span class="brand-sub">Ẩm thực Vĩnh Long &amp; Trà Vinh</span>
+                </span>
+            </a>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Mở menu">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="places.html">Khám phá</a></li>
+                <li><a href="favorites.html">Yêu thích <span class="fav-badge" id="nav-fav-count">0</span></a></li>
+                <li><a href="about.html" class="active">Giới thiệu</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+                <li><a href="admin.html">Quản trị</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container">
+            <h1>Giới thiệu về FoodSpot</h1>
+            <p>Sản phẩm thuộc Đồ án Cơ sở ngành — Khoa Công nghệ thông tin, Trường Kỹ thuật và Công nghệ.</p>
+        </div>
+    </section>
+
+    <main class="container section">
+        <div class="panel">
+            <h2>Mục tiêu xây dựng hệ thống</h2>
+            <p style="margin-bottom:12px;">
+                <strong>FoodSpot</strong> là website hỗ trợ tra cứu, lọc và đánh giá các địa điểm ăn uống tại khu vực Vĩnh Long, Trà Vinh và các tỉnh lân cận. Dự án giúp sinh viên, người đi làm và du khách tiết kiệm thời gian khi lựa chọn quán ăn phù hợp với khẩu vị và ngân sách.
+            </p>
+            <p style="color:var(--text-muted);">
+                Hệ thống được xây dựng trên nền tảng HTML5, CSS3 (Flexbox, CSS Grid, Media Queries) và JavaScript ES6+ kết hợp lưu trữ cục bộ LocalStorage, đảm bảo tốc độ phản hồi nhanh và hiển thị tương thích trên cả máy tính lẫn điện thoại di động.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <h3>1. Tìm kiếm &amp; Lọc thông minh</h3>
+                <p>Hỗ trợ tìm theo tên quán, tên món ăn (có dấu hoặc không dấu) và lọc kết hợp nhiều tiêu chí cùng lúc.</p>
+            </div>
+            <div class="feature-box">
+                <h3>2. Thực đơn &amp; Chỉ đường rõ ràng</h3>
+                <p>Hiển thị bảng giá món nổi bật, giờ mở cửa và liên kết Google Maps cho từng địa điểm.</p>
+            </div>
+            <div class="feature-box">
+                <h3>3. Đánh giá &amp; Quản trị linh hoạt</h3>
+                <p>Người dùng có thể lưu quán yêu thích, viết đánh giá 1–5 sao hoặc thêm/sửa/xóa dữ liệu ở mục Quản trị.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div><strong>FoodSpot © 2026</strong> — Đồ án Cơ sở ngành: Xây dựng website hỗ trợ tìm kiếm địa điểm ăn uống</div>
+            <div>SVTH: <strong>Nguyễn Tấn Lộc (DA24TTA)</strong> • GVHD: <strong>Võ Thành C</strong></div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
